@@ -1,0 +1,66 @@
+<!-- @dsCard group="Components" viewport="700x470" subtitle="Right rail with live scroll-spy — scroll the article, the active section tracks" name="Table of contents" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;background:var(--bg)}
+  .wrap{display:grid;grid-template-columns:1fr 224px;gap:30px;height:470px;padding:22px 24px;box-sizing:border-box}
+  .article{overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);
+    box-shadow:var(--shadow-sm);padding:22px 26px;scroll-behavior:smooth}
+  .article h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--text);
+    margin:30px 0 8px;scroll-margin-top:18px}
+  .article h3{font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--text);
+    margin:24px 0 6px;scroll-margin-top:18px}
+  .article h2:first-child,.article h2.lead{margin-top:0}
+  .article p{font-family:var(--font-sans);font-size:14.5px;line-height:1.7;color:var(--text-muted);margin:0 0 12px;text-wrap:pretty}
+  .article code{font-family:var(--font-mono);font-size:.85em;color:var(--accent-fg);background:var(--surface-sunken);padding:.1em .35em;border-radius:var(--radius-xs)}
+  .toc-col{position:relative}
+  .hint{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:var(--font-mono);font-size:10px;
+    text-transform:uppercase;letter-spacing:.12em;color:var(--text-faint)}
+</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const { TableOfContents, Icon } = window.Romeosarkar10xLabDesignSystem_d68f04;
+const items = [
+  { id:'toc-why',   label:'why a query planner?', depth:2 },
+  { id:'toc-parse', label:'parse → logical plan',  depth:2 },
+  { id:'toc-cost',  label:'a tiny cost model',     depth:3 },
+  { id:'toc-join',  label:'join ordering',         depth:3 },
+  { id:'toc-bench', label:'benchmarks',            depth:2 },
+  { id:'toc-wrap',  label:'wrapping up',           depth:2 },
+];
+function Demo(){
+  return (
+    <div className="wrap">
+      <div className="article" id="toc-article">
+        <h2 className="lead" id="toc-why">why a query planner?</h2>
+        <p>i wanted to understand why my hand-written join loop was slow, so i wrote the thing that's supposed to beat it: a planner that turns a parsed query into a physical plan and picks the cheapest one.</p>
+        <p>the surprise was how little code it took — most of the work is in the <code>cost</code> estimates, not the search.</p>
+        <h2 id="toc-parse">parse → logical plan</h2>
+        <p>the parser hands back a tree of relational operators: scans, filters, projects, joins. the logical plan is that tree, normalized so equivalent queries look the same.</p>
+        <p>rewrites happen here too — pushing filters down toward the scans so we touch fewer rows before the expensive joins.</p>
+        <h3 id="toc-cost">a tiny cost model</h3>
+        <p>each operator estimates rows out and a cost in arbitrary units. a scan costs its row count; a filter scales by selectivity; a hash join costs build + probe. crude, but enough to rank plans.</p>
+        <p>the estimates are wrong in the absolute, but they only need to be right in the <em>relative</em> — which plan is cheaper, not how many milliseconds it takes.</p>
+        <h3 id="toc-join">join ordering</h3>
+        <p>with three+ tables, order dominates everything. i used a small dynamic-programming search over join subsets — the classic Selinger approach — capped so it never explodes on wide queries.</p>
+        <p>for anything bigger than ~8 relations it falls back to a greedy heuristic.</p>
+        <h2 id="toc-bench">benchmarks</h2>
+        <p>on a 3-table join the planned version beat my hand-written loop by 6× — almost entirely from reordering the joins so the smallest intermediate result came first.</p>
+        <p>on a single-table scan it was a wash, as expected: nothing to plan.</p>
+        <h2 id="toc-wrap">wrapping up</h2>
+        <p>the planner wasn't the hard part — the cost model was. next i want to feed it real table statistics instead of guesses and see how much the estimates improve.</p>
+        <p>then maybe parallel scans. always one more thing.</p>
+      </div>
+      <div className="toc-col">
+        <TableOfContents items={items} scrollContainer="#toc-article" offset={16} />
+        <span className="hint"><Icon name="chevron-down" size={13}/>scroll the article</span>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

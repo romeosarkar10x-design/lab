@@ -1,0 +1,33 @@
+<!-- @dsCard group="Interactive" viewport="720x860" name="Reader checks" subtitle="Quiz, poll, task list, slider, checkbox" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;padding:22px;background:var(--bg)}#root{display:flex;flex-direction:column;gap:22px;max-width:680px}.lbl{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle);margin-bottom:9px;display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const NS = window.Romeosarkar10xLabDesignSystem_d68f04;
+
+const { Quiz, Poll, TaskList, Slider, Checkbox } = NS;
+function Demo(){ const [v,setV]=React.useState(8); return (<>
+  <div className="two">
+    <div><span className="lbl">Quiz</span><Quiz question="what does a node's weight count?" options={[{label:'its left subtree',correct:true,why:'right — only the left subtree.'},{label:'the whole tree',why:'that is the total length.'},{label:'its children',why:'that is the fan-out.'}]} /></div>
+    <div><span className="lbl">Poll · post / compact (comments)</span>
+      <div style={{display:'flex',flexDirection:'column',gap:12}}>
+        <Poll question="part 2 should compare…" defaultVote={0} options={[{label:'piece table',votes:48},{label:'gap buffer',votes:21},{label:'crdt',votes:33}]} closes="5 days left" />
+        <Poll compact question="your editor?" options={[{label:'vscode',votes:14},{label:'neovim',votes:11}]} />
+      </div>
+    </div>
+  </div>
+  <div className="two">
+    <div><span className="lbl">TaskList</span><TaskList title="part 2" items={[{id:'a',label:'fix grapheme split',done:true,meta:'4a9f2c1'},{id:'b',label:'piece table'},{id:'c',label:'undo via persistent nodes',indent:true}]} /></div>
+    <div style={{display:'flex',flexDirection:'column',gap:18}}>
+      <div><span className="lbl">Slider</span><Slider label="buffer" min={1} max={64} value={v} onChange={setV} format={(x)=>x+' MB'} marks={['1','32','64']} /></div>
+      <div><span className="lbl">Checkbox</span><div style={{display:'flex',flexDirection:'column',gap:8}}><Checkbox label="strike when done" defaultChecked /><Checkbox label="plain toggle" strike={false} /></div></div>
+    </div>
+  </div>
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

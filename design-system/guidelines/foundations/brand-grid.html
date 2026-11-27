@@ -1,0 +1,15 @@
+<!-- @dsCard group="Brand" viewport="700x150" subtitle="Dotted & ruled engineering-paper textures" name="Grid texture" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:16px 20px;background:var(--bg)}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tex{height:104px;border:1px solid var(--border);border-radius:var(--radius-md);position:relative;overflow:hidden}
+  .dots{background-image:var(--grid-dot);background-size:var(--grid-size) var(--grid-size)}
+  .lines{background-image:var(--grid-line);background-size:var(--grid-size) var(--grid-size)}
+  .tag{position:absolute;left:10px;bottom:9px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);background:var(--bg);padding:2px 6px;border-radius:var(--radius-xs)}
+</style></head><body>
+  <div class="wrap">
+    <div class="tex dots"><span class="tag">.grid-texture · dots</span></div>
+    <div class="tex lines"><span class="tag">.grid-texture-lines · ruled</span></div>
+  </div>
+</body></html>

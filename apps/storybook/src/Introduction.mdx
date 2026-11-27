@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Logo, Callout } from '@romeosarkar10x-lab/ui';
+
+<Meta title="Introduction" />
+
+<Logo size={28} />
+
+# romeosarkar10x-lab design system
+
+Warm stone neutrals, one **Signal** accent (`#c4f135`), and three typefaces — Space Grotesk for display,
+IBM Plex Sans for reading, JetBrains Mono for chrome. Toggle **light / dark** from the toolbar (paintbrush icon).
+
+## Packages
+
+| package                         | what                                                    |
+| ------------------------------- | ------------------------------------------------------- |
+| `@romeosarkar10x-lab/ui`        | 46 strictly-typed React components, tokens, zod schemas |
+| `@romeosarkar10x-lab/storybook` | this showcase; every story is also a browser test       |
+
+## Type safety, in practice
+
+- **Strict compiler**: `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`, no `any`.
+- **Discriminated props**: `Button as="a"` requires `href`; `Chart type="bar"` takes `data`, `type="line"` takes `series`;
+  `Figure` with `src` requires `alt`; `CodeBlock` selection props only exist with `selectable`.
+- **Branded HTML**: `CodeBlock html` and comment `bodyHtml` accept only `TrustedHtml` — produced by `trustedHtml()`, the single greppable XSS opt-in.
+- **Typed tokens**: `cssVar('accent')` → `'var(--accent)'`; a typo is a compile error, and a test fails if `tokens.ts` drifts from the CSS.
+- **neverthrow**: the TeX parser, clipboard, `localStorage` and the playground runner return `Result` / `ResultAsync` instead of throwing.
+- **zod**: every data-shaped prop has a schema (`diagramSchema`, `quizSchema`, `chartSeriesListSchema`, …) for trust boundaries
+  such as JSON, MDX frontmatter or Astro content collections. `parseWith(schema, input)` returns a `Result`.
+  A compile-time contract (`schemas/compat.typecheck.ts`) fails `tsc` if a schema and its component prop drift apart.
+
+<Callout variant="tip" title="Tests">
+  `pnpm test` runs unit tests (Vitest + jsdom) and every story in real Chromium: render, `play()`
+  interactions, and axe accessibility checks.
+</Callout>

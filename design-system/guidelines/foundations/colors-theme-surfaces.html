@@ -1,0 +1,35 @@
+<!-- @dsCard group="Colors" viewport="700x210" subtitle="Semantic surface roles in both themes" name="Theme surfaces" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:16px 20px;background:var(--bg)}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .panel{background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:14px;position:relative}
+  .tag{position:absolute;top:10px;right:12px;font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle)}
+  .stack{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+  .swatch{display:flex;align-items:center;gap:10px}
+  .box{width:36px;height:22px;border-radius:var(--radius-sm);border:1px solid var(--border)}
+  .k{font-family:var(--font-mono);font-size:11px;color:var(--text)}
+  .txt{font-family:var(--font-sans);font-size:13px}
+  .row2{display:flex;gap:14px;margin-top:9px}
+</style></head><body>
+  <div class="wrap">
+    <div class="panel">
+      <span class="tag">light · paper</span>
+      <div class="stack">
+        <div class="swatch"><span class="box" style="background:var(--bg)"></span><span class="k">--bg</span></div>
+        <div class="swatch"><span class="box" style="background:var(--surface)"></span><span class="k">--surface</span></div>
+        <div class="swatch"><span class="box" style="background:var(--surface-sunken)"></span><span class="k">--surface-sunken</span></div>
+      </div>
+      <div class="row2"><span class="txt" style="color:var(--text)">Text</span><span class="txt" style="color:var(--text-muted)">Muted</span><span class="txt" style="color:var(--accent-fg)">Accent</span></div>
+    </div>
+    <div class="panel" data-theme="dark">
+      <span class="tag">dark · ink</span>
+      <div class="stack">
+        <div class="swatch"><span class="box" style="background:var(--bg)"></span><span class="k">--bg</span></div>
+        <div class="swatch"><span class="box" style="background:var(--surface)"></span><span class="k">--surface</span></div>
+        <div class="swatch"><span class="box" style="background:var(--surface-sunken)"></span><span class="k">--surface-sunken</span></div>
+      </div>
+      <div class="row2"><span class="txt" style="color:var(--text)">Text</span><span class="txt" style="color:var(--text-muted)">Muted</span><span class="txt" style="color:var(--accent-fg)">Accent</span></div>
+    </div>
+  </div>
+</body></html>

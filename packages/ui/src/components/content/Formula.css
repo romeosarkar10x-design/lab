@@ -1,0 +1,14 @@
+.r10-fx{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",Georgia,serif;font-size:1.08em;white-space:nowrap;color:var(--text);}
+.r10-fx--block{display:flex;justify-content:center;align-items:center;gap:16px;margin:1.3em 0;padding:16px 18px;font-size:1.32em;
+  border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--surface);overflow-x:auto;position:relative;}
+.r10-fx__no{position:absolute;right:14px;font-family:var(--font-mono);font-size:11px;color:var(--text-faint);}
+.r10-fx i{font-style:italic;}
+.r10-fx__fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;font-size:.92em;}
+.r10-fx__fr > span:first-child{padding:0 .2em .08em;}
+.r10-fx__fr > span:last-child{border-top:1px solid currentColor;padding:.08em .2em 0;}
+.r10-fx sup,.r10-fx sub{font-size:.68em;line-height:0;}
+.r10-fx__sq{display:inline-flex;align-items:flex-start;}
+.r10-fx__sq > span{border-top:1px solid currentColor;padding:0 .1em;margin-top:.12em;}
+.r10-fx__op{margin:0 .22em;}
+.r10-fx__big{font-size:1.35em;vertical-align:-.1em;margin-right:.1em;}
+.r10-fx__fn{font-style:normal;margin-right:.12em;}

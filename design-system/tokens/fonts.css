@@ -1,0 +1,9 @@
+/* ==========================================================================
+   FONTS — romeosarkar10x-lab
+   Loaded from Google Fonts CDN. For a production static build these should be
+   self-hosted (woff2) and swapped into @font-face rules here.
+   - Space Grotesk : display / headings / big numerals
+   - IBM Plex Sans : long-form reading / body / UI
+   - JetBrains Mono: code / labels / metadata / chrome
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');

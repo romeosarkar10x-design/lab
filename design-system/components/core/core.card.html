@@ -1,0 +1,73 @@
+<!-- @dsCard group="Components" viewport="700x470" subtitle="Buttons, icon buttons, badges, tags, keycaps, avatars, icons" name="Core" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:20px 22px;background:var(--bg)}
+  #root{display:flex;flex-direction:column;gap:16px}
+  .row{display:flex;flex-direction:column;gap:8px}
+  .items{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .lbl{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle)}
+  .iconwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--text-muted)}
+</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const { Logo, Button, IconButton, Badge, Tag, Kbd, Avatar, Icon } = window.Romeosarkar10xLabDesignSystem_d68f04;
+const Row = ({label, children}) => (
+  <div className="row"><span className="lbl">{label}</span><div className="items">{children}</div></div>
+);
+const icons = ['terminal','git-commit','git-branch','book-open','folder','file-text','rss','zap','star','rocket','message-square','clock','tag','play','command','link'];
+function Demo(){
+  return (<>
+    <Row label="Logo"><Logo size={22}/></Row>
+    <Row label="Buttons">
+      <Button variant="primary">run build</Button>
+      <Button variant="secondary" leadingIcon="github">view source</Button>
+      <Button variant="ghost">cancel</Button>
+      <Button variant="danger" leadingIcon="x">discard</Button>
+      <Button variant="primary" hard trailingIcon="arrow-right">read notes</Button>
+      <Button variant="secondary" size="sm">small</Button>
+      <Button variant="secondary" disabled>disabled</Button>
+    </Row>
+    <Row label="Icon buttons">
+      <IconButton icon="sun" label="Theme"/>
+      <IconButton icon="maximize" label="Fullscreen" variant="outline"/>
+      <IconButton icon="github" label="GitHub" variant="outline"/>
+      <IconButton icon="hash" label="Copy link" active/>
+      <IconButton icon="search" label="Search" size="lg" variant="outline"/>
+    </Row>
+    <Row label="Badges">
+      <Badge variant="accent" dot>building</Badge>
+      <Badge variant="success" dot>passing</Badge>
+      <Badge variant="warning">wip</Badge>
+      <Badge variant="danger">deprecated</Badge>
+      <Badge variant="info">note</Badge>
+      <Badge variant="solid">10x</Badge>
+      <Badge>draft</Badge>
+    </Row>
+    <Row label="Tags">
+      <Tag as="button" count={24}>rust</Tag>
+      <Tag as="button" count={12}>webgpu</Tag>
+      <Tag as="button" active>systems</Tag>
+      <Tag as="button">compilers</Tag>
+    </Row>
+    <Row label="Keycaps + avatars">
+      <Kbd keys="Cmd+K"/>
+      <Kbd>Esc</Kbd>
+      <Kbd keys="Ctrl+Shift+P"/>
+      <span style={{display:'inline-flex',gap:8,marginLeft:8}}>
+        <Avatar name="Romeo Sarkar" size={32}/>
+        <Avatar name="Ada L" size={32} ring/>
+        <Avatar name="Guest User" size={32} square/>
+      </span>
+    </Row>
+    <Row label="Icons (Tabler · react-icons, inlined)">
+      <div className="iconwrap">{icons.map(n => <Icon key={n} name={n} size={19}/>)}</div>
+    </Row>
+  </>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

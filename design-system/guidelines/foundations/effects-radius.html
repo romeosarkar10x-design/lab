@@ -1,0 +1,18 @@
+<!-- @dsCard group="Effects" viewport="700x150" subtitle="Small, technical corner radii" name="Radius" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:18px 22px;background:var(--bg);display:flex;gap:18px;align-items:flex-end}
+  .sw{display:flex;flex-direction:column;gap:8px;align-items:center}
+  .box{width:62px;height:52px;background:var(--surface);border:1px solid var(--border-strong);border-bottom:none;border-right:none}
+  .box.tl{border:1px solid var(--border-strong)}
+  .tok{font-family:var(--font-mono);font-size:10px;color:var(--text)}
+  .px{font-family:var(--font-mono);font-size:9.5px;color:var(--text-subtle)}
+</style></head><body>
+  <div class="sw"><div class="box tl" style="border-radius:var(--radius-xs)"></div><span class="tok">xs</span><span class="px">2px</span></div>
+  <div class="sw"><div class="box tl" style="border-radius:var(--radius-sm)"></div><span class="tok">sm</span><span class="px">3px</span></div>
+  <div class="sw"><div class="box tl" style="border-radius:var(--radius)"></div><span class="tok">base</span><span class="px">5px</span></div>
+  <div class="sw"><div class="box tl" style="border-radius:var(--radius-md)"></div><span class="tok">md</span><span class="px">7px</span></div>
+  <div class="sw"><div class="box tl" style="border-radius:var(--radius-lg)"></div><span class="tok">lg</span><span class="px">10px</span></div>
+  <div class="sw"><div class="box tl" style="border-radius:var(--radius-xl)"></div><span class="tok">xl</span><span class="px">14px</span></div>
+  <div class="sw"><div class="box tl" style="width:52px;border-radius:var(--radius-full)"></div><span class="tok">full</span><span class="px">999px</span></div>
+</body></html>

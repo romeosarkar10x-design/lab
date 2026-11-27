@@ -1,0 +1,20 @@
+<!-- @dsCard group="Effects" viewport="700x170" subtitle="Short, snappy, ease-out — no bounce by default" name="Motion" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:18px 22px;background:var(--bg)}
+  .track{position:relative;height:26px;display:flex;align-items:center;margin-bottom:8px}
+  .label{font-family:var(--font-mono);font-size:11px;color:var(--text);width:120px}
+  .rail{position:relative;flex:1;height:2px;background:var(--border)}
+  .dot{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:999px;background:var(--accent);margin-top:-7px;margin-left:-7px}
+  @keyframes run{0%{left:0}45%{left:100%}55%{left:100%}100%{left:0}}
+  .e1{animation:run 2.6s var(--ease) infinite}
+  .e2{animation:run 2.6s var(--ease-in-out) infinite}
+  .e3{animation:run 2.6s var(--ease-spring) infinite}
+  .meta{font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);margin-top:10px}
+  .meta b{color:var(--accent-fg)}
+</style></head><body>
+  <div class="track"><span class="label">--ease</span><span class="rail"><span class="dot e1"></span></span></div>
+  <div class="track"><span class="label">--ease-in-out</span><span class="rail"><span class="dot e2"></span></span></div>
+  <div class="track"><span class="label">--ease-spring</span><span class="rail"><span class="dot e3"></span></span></div>
+  <div class="meta">Durations: <b>--dur-1</b> 90 · <b>--dur-2</b> 140 · <b>--dur-3</b> 200 · <b>--dur-4</b> 320ms</div>
+</body></html>

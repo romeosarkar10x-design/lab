@@ -1,0 +1,24 @@
+<!-- @dsCard group="Components" viewport="700x520" name="Context menu & toast" subtitle="Custom right-click menu with context header; link-copied toast" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;padding:22px;background:var(--bg)}#root{display:flex;flex-direction:column;gap:22px;max-width:680px}.lbl{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle);margin-bottom:9px;display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}#root{position:relative;height:470px}</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const NS = window.Romeosarkar10xLabDesignSystem_d68f04;
+
+const { ContextMenu, Toast, Icon } = NS;
+function Demo(){ return (<>
+  <ContextMenu x={22} y={22} onClose={()=>{}} context={{icon:'highlight',label:'highlight · in “pitfalls i hit”',quote:'split on grapheme boundaries'}}
+    footer={<><Icon name="mouse" size={12} />shift + right-click for the browser menu</>}
+    items={[{heading:'link'},{label:'Copy link to highlight',icon:'highlight',shortcut:'⌘+⇧+C'},{label:'Copy link to block',icon:'link'},'divider',{heading:'copy'},{label:'Copy as rich text',icon:'clipboard',hint:'with source'},'divider',{heading:'discuss'},{label:'Quote in comment',icon:'quote'},{label:'Add annotation',icon:'message-plus'},'divider',{label:'Search the lab for “grapheme”',icon:'search'},{label:'Edit this block',icon:'pencil',shortcut:'E'}]} />
+  <div style={{position:'absolute',left:340,top:40,display:'flex',flexDirection:'column',gap:12}}>
+    <Toast inline duration={0} message="Highlight link copied" detail="#b=l-pitfalls&q=split…" action="open as a reader" onAction={()=>{}} onClose={()=>{}} />
+    <Toast inline duration={0} icon="message-plus" message="Annotation posted" />
+  </div>
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

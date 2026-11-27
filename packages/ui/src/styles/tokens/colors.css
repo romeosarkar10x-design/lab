@@ -1,0 +1,172 @@
+/* ==========================================================================
+   COLORS — romeosarkar10x-lab
+   A warm, technical palette. "Paper" light mode + "Ink" dark mode, anchored
+   by one electric chartreuse accent ("Signal") used surgically for active
+   state, brand marks, and highlighter-style emphasis.
+
+   Two layers:
+   1. RAW palette  — fixed hues (--stone-*, --signal-*, semantic hues)
+   2. SEMANTIC aliases — theme-aware roles (--bg, --text, --accent, …)
+      Light = :root default. Dark = [data-theme="dark"] override.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- RAW: warm stone neutrals (paper → ink) ---- */
+  --stone-0:   #fcfbf7;
+  --stone-50:  #f6f4ee;
+  --stone-100: #edeae1;
+  --stone-150: #e6e1d6;
+  --stone-200: #dad4c7;
+  --stone-300: #c7c0b0;
+  --stone-400: #a69f8d;
+  --stone-500: #837b6a;
+  --stone-600: #615a4c;
+  --stone-700: #443f35;
+  --stone-800: #2a2620;
+  --stone-900: #1a1813;
+  --stone-950: #110f0b;
+
+  /* ---- RAW: Signal — electric chartreuse (brand accent) ---- */
+  --signal-100: #eef9c8;
+  --signal-200: #e1f59a;
+  --signal-300: #d3f25e;
+  --signal-400: #c4f135;  /* base mark */
+  --signal-500: #aee015;
+  --signal-600: #8fba10;
+  --signal-700: #6e8410;
+  --signal-800: #54650d;
+  --signal-900: #3f4c0b;
+
+  /* ---- RAW: Azure — restrained cool secondary (info, data) ---- */
+  --azure-200: #bcd9ff;
+  --azure-400: #5b9bff;
+  --azure-500: #2d7ff9;
+  --azure-700: #1b5bc0;
+
+  /* ---- RAW: semantic hues (callouts, status) ---- */
+  --green-100: #d6f0d9;  --green-500: #2ea043;  --green-700: #1d7a30;
+  --amber-100: #fbecc9;  --amber-500: #c77f0a;  --amber-700: #9a610a;
+  --red-100:   #fbdcd4;  --red-500:   #e0492f;  --red-700:   #b3361f;
+  --azure-100: #d8e8ff;
+
+  /* =========================================================
+     SEMANTIC — LIGHT ("paper")
+     ========================================================= */
+  --bg:            var(--stone-50);
+  --bg-subtle:     var(--stone-100);
+  --bg-grid:       var(--stone-200);     /* dotted-grid texture color */
+  --surface:       var(--stone-0);
+  --surface-raised:#ffffff;
+  --surface-sunken:var(--stone-100);
+  --surface-inset: var(--stone-150);
+
+  --text:          var(--stone-900);
+  --text-muted:    var(--stone-600);
+  --text-subtle:   var(--stone-500);
+  --text-faint:    var(--stone-400);
+  --text-inverse:  var(--stone-50);
+
+  --border:        var(--stone-200);
+  --border-strong: var(--stone-300);
+  --border-subtle: var(--stone-150);
+  --border-ink:    var(--stone-900);     /* hard brutalist border / offset */
+
+  --accent:        var(--signal-400);    /* fill / mark */
+  --accent-hover:  var(--signal-500);
+  --accent-text:   var(--stone-950);     /* text ON accent fill */
+  --accent-fg:     var(--signal-700);    /* accent-colored text/icons on bg */
+  --accent-wash:   var(--signal-100);    /* pale tint backgrounds */
+  --accent-line:   var(--signal-500);    /* highlighter underline */
+
+  --link:          var(--stone-900);
+  --link-line:     var(--signal-500);
+  --link-wash:     var(--signal-100);
+
+  --ring:          var(--signal-500);    /* focus ring */
+  --ring-offset:   var(--bg);
+
+  /* status */
+  --success:    var(--green-700);  --success-bg: var(--green-100);
+  --warning:    var(--amber-700);  --warning-bg: var(--amber-100);
+  --danger:     var(--red-700);    --danger-bg:  var(--red-100);
+  --info:       var(--azure-700);  --info-bg:    var(--azure-100);
+
+  /* ---- syntax (code blocks), LIGHT ---- */
+  --syn-bg:       var(--stone-0);
+  --syn-gutter:   var(--stone-400);
+  --syn-text:     var(--stone-800);
+  --syn-comment:  var(--stone-500);
+  --syn-keyword:  #bf3c44;   /* rust red   */
+  --syn-string:   #5c7a1e;   /* olive      */
+  --syn-function: #2363b8;   /* blue       */
+  --syn-number:   #b5650a;   /* amber      */
+  --syn-class:    #8a5a0e;   /* ochre      */
+  --syn-operator: var(--stone-500);
+  --syn-punct:    var(--stone-600);
+  --syn-tag:      #bf3c44;
+  --syn-attr:     #b5650a;
+  --syn-line-hl:  var(--signal-100);  /* highlighted line bg */
+}
+
+/* =========================================================
+   SEMANTIC — DARK ("ink")
+   ========================================================= */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg:            #100f0d;
+  --bg-subtle:     #16150f;   /* near-black warm */
+  --bg-grid:       #2a2820;
+  --surface:       #17160f;
+  --surface-raised:#1c1b14;
+  --surface-sunken:#0d0c0a;
+  --surface-inset: #201e16;
+
+  --text:          #ece9df;
+  --text-muted:    #a39d8c;
+  --text-subtle:   #837d6c;
+  --text-faint:    #5f5a4c;
+  --text-inverse:  #16150f;
+
+  --border:        #2c2a20;
+  --border-strong: #3c3a2c;
+  --border-subtle: #232118;
+  --border-ink:    #ece9df;
+
+  --accent:        var(--signal-400);
+  --accent-hover:  var(--signal-300);
+  --accent-text:   #16150f;
+  --accent-fg:     var(--signal-300);
+  --accent-wash:   rgba(196, 241, 53, 0.12);
+  --accent-line:   var(--signal-400);
+
+  --link:          #ece9df;
+  --link-line:     var(--signal-400);
+  --link-wash:     rgba(196, 241, 53, 0.14);
+
+  --ring:          var(--signal-400);
+  --ring-offset:   var(--bg);
+
+  --success:    #5dd47a;  --success-bg: rgba(46,160,67,0.15);
+  --warning:    #e7b65a;  --warning-bg: rgba(199,127,10,0.16);
+  --danger:     #ff7a63;  --danger-bg:  rgba(224,73,47,0.16);
+  --info:       #6fa8ff;  --info-bg:    rgba(45,127,249,0.16);
+
+  /* ---- syntax (code blocks), DARK ---- */
+  --syn-bg:       #14130d;
+  --syn-gutter:   #4d4838;
+  --syn-text:     #d9d4c6;
+  --syn-comment:  #6e6856;
+  --syn-keyword:  #ff8a80;
+  --syn-string:   #b7e07a;
+  --syn-function: #82b6ff;
+  --syn-number:   #f0b86e;
+  --syn-class:    #f2c97d;
+  --syn-operator: #9a9483;
+  --syn-punct:    #b0aa98;
+  --syn-tag:      #ff8a80;
+  --syn-attr:     #f0b86e;
+  --syn-line-hl:  rgba(196, 241, 53, 0.10);
+}

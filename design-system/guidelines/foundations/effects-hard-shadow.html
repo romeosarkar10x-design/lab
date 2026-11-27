@@ -1,0 +1,13 @@
+<!-- @dsCard group="Effects" viewport="700x160" subtitle="Brutalist offset shadow — featured & interactive" name="Hard offset shadow" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px 30px;background:var(--bg);display:flex;gap:40px;align-items:center}
+  .sw{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .box{width:120px;height:54px;background:var(--surface);border:1.5px solid var(--border-ink);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;color:var(--text)}
+  .tok{font-family:var(--font-mono);font-size:10.5px;color:var(--text-subtle)}
+  .accent{box-shadow:var(--shadow-hard-accent)}
+</style></head><body>
+  <div class="sw"><div class="box" style="box-shadow:var(--shadow-hard)">3px&nbsp;3px&nbsp;0</div><span class="tok">--shadow-hard</span></div>
+  <div class="sw"><div class="box" style="box-shadow:var(--shadow-hard-lg)">5px&nbsp;5px&nbsp;0</div><span class="tok">--shadow-hard-lg</span></div>
+  <div class="sw"><div class="box accent">accent</div><span class="tok">--shadow-hard-accent</span></div>
+</body></html>

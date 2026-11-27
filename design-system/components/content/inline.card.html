@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" viewport="700x760" name="Inline & expandable" subtitle="Footnotes, glossary terms, math, details, anchor chips" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;padding:22px;background:var(--bg)}#root{display:flex;flex-direction:column;gap:22px;max-width:680px}.lbl{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle);margin-bottom:9px;display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.prose p{margin:0}</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const NS = window.Romeosarkar10xLabDesignSystem_d68f04;
+
+const { Footnote, FootnoteList, Term, Formula, Details, AnchorChip } = NS;
+function Demo(){return (<>
+  <div className="prose"><span className="lbl">Footnote · Term · inline Formula (hover)</span>
+    <p>a <Term term="rope" def="a balanced tree of short strings; split and concat in O(log n).">rope</Term> keeps edits cheap<Footnote n={1}>vscode uses a piece tree; helix uses a rope.</Footnote> — depth is <Formula tex="\lceil \log_2 (N / L) \rceil" />.</p>
+  </div>
+  <div><span className="lbl">Formula · block</span><Formula block number={1} tex="T(N) = \Theta(\log \frac{N}{L}) + O(L)" /></div>
+  <div><span className="lbl">Details</span><Details summary="proof sketch" meta="2 min" defaultOpen><p style={{margin:'10px 0 0'}}>split walks one root-to-leaf path, so the work is proportional to depth.</p></Details></div>
+  <div className="two">
+    <div><span className="lbl">AnchorChip · in a comment</span><AnchorChip kind="lines" label="rope.ts · L7–L8" quote={'  if (i < node.weight) {\n    const [l, r] = split(node.left, i)'} onClick={()=>{}} /></div>
+    <div><span className="lbl">AnchorChip · in composer</span><AnchorChip kind="text" label="highlight · in “pitfalls”" quote="split on grapheme boundaries" onRemove={()=>{}} /></div>
+  </div>
+  <FootnoteList notes={[{n:1,content:'vscode uses a piece tree; helix uses a rope.'}]} />
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

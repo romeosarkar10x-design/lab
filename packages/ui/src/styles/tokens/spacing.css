@@ -1,0 +1,42 @@
+/* ==========================================================================
+   SPACING & LAYOUT — romeosarkar10x-lab
+   4px base grid. Plus the fixed layout rails that define the blog shell:
+   header height, left explorer sidebar, right table-of-contents, reading
+   column width.
+   ========================================================================== */
+
+:root {
+  /* ---- 4px spacing scale ---- */
+  --space-0:   0;
+  --space-px:  1px;
+  --space-0-5: 2px;
+  --space-1:   4px;
+  --space-1-5: 6px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32:  128px;
+
+  /* ---- layout rails ---- */
+  --header-h:        56px;
+  --sidebar-left:    284px;   /* blog explorer */
+  --sidebar-right:   248px;   /* table of contents */
+  --content-max:     720px;   /* reading measure (~70ch) */
+  --page-max:        1440px;
+  --gutter:          24px;
+  --gutter-lg:       40px;
+
+  /* ---- component sizing ---- */
+  --control-sm:  28px;
+  --control-md:  34px;
+  --control-lg:  42px;
+  --tap:         44px;        /* min touch target */
+}

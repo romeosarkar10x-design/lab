@@ -1,0 +1,22 @@
+.r10-diff{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--syn-bg);box-shadow:var(--shadow-sm);font-family:var(--font-mono);}
+.r10-diff__bar{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px 0 13px;background:var(--surface-sunken);border-bottom:1px solid var(--border);}
+.r10-diff__file{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:7px;}
+.r10-diff__stat{font-size:11px;display:flex;gap:8px;}
+.r10-diff__add{color:var(--success)}.r10-diff__del{color:var(--danger)}
+.r10-diff__sp{flex:1}
+.r10-diff__modes{display:flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;}
+.r10-diff__mode{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;padding:4px 9px;border:none;background:transparent;color:var(--text-subtle);cursor:pointer;}
+.r10-diff__mode--on{background:var(--surface);color:var(--text);}
+.r10-diff__body{overflow-x:auto;padding:8px 0;font-size:12.5px;line-height:1.65;}
+.r10-diff__split{display:grid;grid-template-columns:1fr 1fr;}
+.r10-diff__split > div + div{border-left:1px solid var(--border);}
+.r10-diff__row{display:flex;min-height:1.65em;white-space:pre;color:var(--syn-text);}
+.r10-diff__n{flex:none;width:34px;text-align:right;padding-right:8px;color:var(--syn-gutter);user-select:none;}
+.r10-diff__sig{flex:none;width:16px;text-align:center;user-select:none;color:var(--text-faint);}
+.r10-diff__row--add{background:color-mix(in srgb,var(--green-500) 13%,transparent);}
+.r10-diff__row--add .r10-diff__sig{color:var(--success);}
+.r10-diff__row--del{background:color-mix(in srgb,var(--red-500) 12%,transparent);}
+.r10-diff__row--del .r10-diff__sig{color:var(--danger);}
+.r10-diff__row--empty{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--border-subtle) 5px 6px);}
+.r10-diff .tk-com{color:var(--syn-comment);font-style:italic;}.r10-diff .tk-kw{color:var(--syn-keyword);}.r10-diff .tk-str{color:var(--syn-string);}
+.r10-diff .tk-num{color:var(--syn-number);}.r10-diff .tk-fn{color:var(--syn-function);}.r10-diff .tk-cls{color:var(--syn-class);}.r10-diff .tk-punct{color:var(--syn-punct);}

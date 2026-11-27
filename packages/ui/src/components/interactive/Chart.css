@@ -1,0 +1,23 @@
+.r10-chart{position:relative;font-family:var(--font-mono);}
+.r10-chart svg{display:block;overflow:visible;}
+.r10-chart__grid{stroke:var(--border-subtle);stroke-width:1;}
+.r10-chart__axis{fill:var(--text-subtle);font-size:10.5px;}
+.r10-chart__albl{fill:var(--text-faint);font-size:10px;letter-spacing:.06em;text-transform:uppercase;}
+.r10-chart__line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.r10-chart__xh{stroke:var(--border-strong);stroke-dasharray:3 3;}
+.r10-chart__tip{position:absolute;pointer-events:none;z-index:2;background:var(--surface-raised);border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);box-shadow:var(--shadow-md);padding:7px 9px;font-size:11px;color:var(--text);white-space:nowrap;transform:translate(-50%,-100%);margin-top:-10px;}
+.r10-chart__tip-x{color:var(--text-subtle);margin-bottom:4px;}
+.r10-chart__tip-r{display:flex;align-items:center;gap:7px;}
+.r10-chart__sw{width:8px;height:8px;border-radius:2px;flex:none;}
+.r10-chart__legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--text-muted);}
+.r10-chart__legend button{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;}
+.r10-chart__legend button[aria-pressed="false"]{opacity:.4;}
+.r10-bars{display:flex;flex-direction:column;gap:9px;font-family:var(--font-mono);}
+.r10-bars__row{display:flex;align-items:center;gap:12px;font-size:12px;cursor:default;}
+.r10-bars__label{width:118px;flex:none;text-align:right;color:var(--text-muted);}
+.r10-bars__track{flex:1;height:14px;background:var(--surface-sunken);border-radius:3px;overflow:hidden;border:1px solid var(--border-subtle);}
+.r10-bars__bar{display:block;height:100%;border-radius:2px;transition:width var(--dur-4) var(--ease),filter var(--dur-2) var(--ease);}
+.r10-bars__row:hover .r10-bars__bar{filter:brightness(1.08) saturate(1.2);}
+.r10-bars__row:hover .r10-bars__label{color:var(--text);}
+.r10-bars__val{width:56px;flex:none;color:var(--text);}

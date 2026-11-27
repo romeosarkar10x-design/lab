@@ -1,0 +1,59 @@
+<!-- @dsCard group="Components" viewport="700x540" subtitle="Explorer sidebar, scroll-spy TOC, breadcrumb, pager, commit badge" name="Navigation" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:22px;background:var(--bg)}
+  #root{display:flex;flex-direction:column;gap:18px}
+  .lbl{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle);margin-bottom:9px;display:block}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .cols{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+  .panel{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:16px}
+</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const { SidebarNav, TableOfContents, Breadcrumb, Pagination, CommitBadge } = window.Romeosarkar10xLabDesignSystem_d68f04;
+function Demo(){
+  return (<>
+    <div className="top">
+      <Breadcrumb items={[{label:'lab',href:'#',icon:'terminal'},{label:'field notes',href:'#'},{label:'a rope from scratch'}]} />
+      <CommitBadge version="v2.3.1" sha="4a9f2c1" status="ok" href="#" />
+    </div>
+    <div className="cols">
+      <div><span className="lbl">Explorer sidebar</span>
+        <div className="panel">
+          <SidebarNav sections={[
+            {label:'Field notes', count:24, items:[
+              {label:'A rope from scratch', icon:'file-text', meta:'May', active:true},
+              {label:'WebGPU particles', icon:'file-text', meta:'Apr'},
+              {label:'A tiny query planner', icon:'file-text', meta:'Mar'},
+            ]},
+            {label:'Builds', items:[
+              {label:'pidgin — toy db', icon:'folder', meta:'WIP'},
+              {label:'rasterizer', icon:'folder'},
+            ]},
+          ]} />
+        </div>
+      </div>
+      <div><span className="lbl">On-this-page (scroll-spy)</span>
+        <div className="panel">
+          <TableOfContents activeId="split" items={[
+            {id:'intro', label:'Why a rope?', depth:2},
+            {id:'split', label:'Splitting in O(log n)', depth:2},
+            {id:'bench', label:'Microbenchmarks', depth:3},
+            {id:'pitfalls', label:'Pitfalls', depth:3},
+            {id:'wrap', label:'Wrapping up', depth:2},
+          ]} />
+        </div>
+      </div>
+    </div>
+    <div><span className="lbl">Prev / next</span>
+      <Pagination prev={{title:'WebGPU particles'}} next={{title:'A tiny query planner'}} />
+    </div>
+  </>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

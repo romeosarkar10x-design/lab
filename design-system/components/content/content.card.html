@@ -1,0 +1,49 @@
+<!-- @dsCard group="Components" viewport="700x680" subtitle="Code blocks, callouts, tables, figures, quotes" name="Content" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:22px;background:var(--bg)}
+  #root{display:flex;flex-direction:column;gap:20px;max-width:640px}
+  .lbl{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle);margin-bottom:9px;display:block}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .node{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:8px}
+  .box{border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--radius-sm);padding:5px 10px;color:var(--text)}
+</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const { CodeBlock, Callout, ContentTable, Figure, Blockquote } = window.Romeosarkar10xLabDesignSystem_d68f04;
+const code = `// rope: split in O(log n)\nexport function split(node, i) {\n  if (i <= node.weight) {\n    const [l, r] = split(node.left, i)\n    return [l, concat(r, node.right)]\n  }\n  return splitRight(node, i - node.weight)\n}`;
+function Demo(){
+  return (<>
+    <div><span className="lbl">Code block</span>
+      <CodeBlock filename="rope.ts" lang="ts" highlightLines={[3,4]} code={code} />
+    </div>
+    <div className="two">
+      <div><span className="lbl">Callouts</span>
+        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+          <Callout variant="tip">Run it twice — the first pass JITs the hot loop.</Callout>
+          <Callout variant="warning" title="Heads up">Indices are byte offsets, not codepoints.</Callout>
+        </div>
+      </div>
+      <div><span className="lbl">Figure</span>
+        <Figure index={1} caption="Rope split, then concat.">
+          <div className="node"><span className="box">left</span>→<span className="box">split</span>→<span className="box">concat</span></div>
+        </Figure>
+      </div>
+    </div>
+    <div><span className="lbl">Table</span>
+      <ContentTable zebra
+        columns={['Approach', {label:'p50 (ms)', numeric:true}, {label:'Alloc', numeric:true}]}
+        rows={[['naive string', '14.2', '1.2 MB'], ['rope', '0.9', '64 KB'], ['rope + cache', '0.4', '64 KB']]} />
+    </div>
+    <div><span className="lbl">Blockquote</span>
+      <Blockquote cite="Alan Kay">The best way to predict the future is to invent it.</Blockquote>
+    </div>
+  </>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

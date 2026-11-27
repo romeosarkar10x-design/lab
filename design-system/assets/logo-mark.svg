@@ -1,0 +1,9 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="romeosarkar10x-lab">
+  
+  <path d="M9.5 20.6 H22.5 L24.4 25.4 Q25.2 27.7 22.3 27.7 H9.7 Q6.8 27.7 7.6 25.4 Z" fill="#c4f135"></path>
+  
+  <circle cx="13" cy="23.4" r="1.05" fill="#aee015"></circle>
+  <circle cx="18.4" cy="24.4" r="0.8" fill="#aee015"></circle>
+  
+  <path d="M12 4.6 H20 M14 5.2 V12.6 L7.2 25 Q6.4 27.8 9.3 27.8 H22.7 Q25.6 27.8 24.8 25 L18 12.6 V5.2" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+</svg>

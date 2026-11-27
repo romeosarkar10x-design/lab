@@ -1,0 +1,23 @@
+<!-- @dsCard group="Interactive" viewport="720x980" name="Code" subtitle="Tabbed code, runnable playground (JS/TS), diff viewer" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;padding:22px;background:var(--bg)}#root{display:flex;flex-direction:column;gap:22px;max-width:680px}.lbl{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle);margin-bottom:9px;display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const NS = window.Romeosarkar10xLabDesignSystem_d68f04;
+
+const { CodeTabs, Playground, DiffView } = NS;
+const ts = 'export function split(node, i) {\n  if (i < node.weight) return splitLeft(node, i)\n  return splitRight(node, i - node.weight)\n}';
+const rs = 'pub fn split(node: &Node, i: usize) -> (Node, Node) {\n    if i < node.weight { split_left(node, i) }\n    else { split_right(node, i - node.weight) }\n}';
+const pg = 'const words = (s: string): string[] => s.split(/\\s+/);\nconst w = words("a rope from scratch");\nconsole.log(w.length, "words");\nconsole.log(w.map((x) => x.toUpperCase()));';
+function Demo(){return (<>
+  <div><span className="lbl">CodeTabs · synced language</span><CodeTabs tabs={[{label:'typescript',lang:'ts',code:ts,filename:'rope.ts'},{label:'rust',lang:'rust',code:rs,filename:'rope.rs'}]} /></div>
+  <div><span className="lbl">Playground · edit + ⌘↵</span><Playground title="words.ts" lang="ts" code={pg} autoRun /></div>
+  <div><span className="lbl">DiffView · unified / split</span><DiffView filename="leaf.ts" lang="ts" before={'function cut(t, i) {\n  return [t.slice(0, i), t.slice(i)]\n}'} after={'function cut(t, i) {\n  const at = snap(t, i)\n  return [t.slice(0, at), t.slice(at)]\n}'} /></div>
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body></html>

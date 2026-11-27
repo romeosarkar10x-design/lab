@@ -1,0 +1,12 @@
+<!-- @dsCard group="Brand" viewport="700x150" subtitle="Links as highlighter marks, not blue text" name="Highlighter links" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:20px 22px;background:var(--bg)}
+  p{font-family:var(--font-sans);font-size:16px;line-height:1.7;color:var(--text);max-width:600px;margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--link-line);text-underline-offset:3px;border-radius:2px;transition:background var(--dur-2) var(--ease)}
+  a.hov{background:var(--link-wash)}
+  .note{font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);margin-top:16px}
+</style></head><body>
+  <p>Links read as <a href="#">foreground text</a> with a Signal underline. On <a href="#" class="hov">hover</a> a pale wash fills behind the word — like running a highlighter over the page.</p>
+  <div class="note">text = --link · underline = --link-line · hover wash = --link-wash</div>
+</body></html>

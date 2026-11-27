@@ -1,0 +1,23 @@
+.r10-poll{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:14px 16px 12px;}
+.r10-poll--compact{padding:11px 12px 9px;background:var(--surface-sunken);}
+.r10-poll__h{display:flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--text-subtle);margin-bottom:6px;}
+.r10-poll__q{font-family:var(--font-display);font-weight:600;font-size:15.5px;line-height:1.35;color:var(--text);margin-bottom:11px;}
+.r10-poll--compact .r10-poll__q{font-size:14px;margin-bottom:9px;}
+.r10-poll__opts{display:flex;flex-direction:column;gap:6px;}
+.r10-poll__o{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 11px;border:1px solid var(--border);
+  border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:var(--font-sans);font-size:13.5px;cursor:pointer;overflow:hidden;
+  transition:border-color var(--dur-2) var(--ease);}
+.r10-poll__o:hover{border-color:var(--border-strong);}
+.r10-poll__fill{position:absolute;left:0;top:0;bottom:0;background:var(--surface-sunken);transition:width var(--dur-4) var(--ease);z-index:0;}
+.r10-poll__o--mine{border-color:var(--accent-line);}
+.r10-poll__o--mine .r10-poll__fill{background:var(--accent-wash);}
+.r10-poll__o--lead .r10-poll__l{font-weight:600;}
+.r10-poll__mk{position:relative;z-index:1;flex:none;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent-text);}
+.r10-poll__mk--sq{border-radius:4px;}
+.r10-poll__o--mine .r10-poll__mk{background:var(--accent);border-color:var(--accent);}
+.r10-poll__l{position:relative;z-index:1;flex:1;}
+.r10-poll__pc{position:relative;z-index:1;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);}
+.r10-poll__f{display:flex;gap:10px;align-items:center;margin-top:10px;font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);}
+.r10-poll__f button{background:none;border:none;padding:0;font:inherit;color:var(--text-subtle);cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+.r10-poll__f button:hover{color:var(--text)}
+.r10-poll__f span:last-child{margin-left:auto;}

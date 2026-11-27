@@ -1,0 +1,28 @@
+<!-- @dsCard group="Spacing" viewport="700x210" subtitle="The three-column blog shell rails" name="Layout rails" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:16px 20px;background:var(--bg)}
+  .frame{border:1px solid var(--border-strong);border-radius:var(--radius-md);overflow:hidden;height:168px;display:flex;flex-direction:column}
+  .hd{height:30px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:center;padding:0 10px;gap:7px}
+  .dot{width:7px;height:7px;border-radius:999px;background:var(--accent)}
+  .hl{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-subtle)}
+  .hl.r{margin-left:auto}
+  .cols{flex:1;display:grid;grid-template-columns:var(--sidebar-left) 1fr var(--sidebar-right)}
+  .col{padding:10px;display:flex;flex-direction:column;gap:6px}
+  .l{border-right:1px solid var(--border);background:var(--surface)}
+  .r{border-left:1px solid var(--border);background:var(--surface)}
+  .c{background:var(--bg)}
+  .cap{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+  .w{font-family:var(--font-mono);font-size:10px;color:var(--accent-fg)}
+  .ln{height:7px;border-radius:2px;background:var(--surface-sunken)}
+  .ln.title{height:10px;width:70%;background:var(--border-strong)}
+</style></head><body>
+  <div class="frame">
+    <div class="hd"><span class="dot"></span><span class="hl">header · --header-h 56</span><span class="hl r">⌘K · ☀ · ⤢ · ◐</span></div>
+    <div class="cols">
+      <div class="col l"><span class="cap">explorer</span><span class="w">--sidebar-left · 284</span><span class="ln"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:60%"></span></div>
+      <div class="col c"><span class="cap">reading column</span><span class="w">--content-max · 720</span><span class="ln title"></span><span class="ln"></span><span class="ln"></span><span class="ln" style="width:90%"></span></div>
+      <div class="col r"><span class="cap">on this page</span><span class="w">--sidebar-right · 248</span><span class="ln" style="width:80%"></span><span class="ln" style="width:65%"></span></div>
+    </div>
+  </div>
+</body></html>

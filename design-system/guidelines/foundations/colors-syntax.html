@@ -1,0 +1,31 @@
+<!-- @dsCard group="Colors" viewport="700x180" subtitle="Custom code-highlighting scheme (light & dark)" name="Syntax palette" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:16px 20px;background:var(--bg)}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .code{background:var(--syn-bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:13px 15px;font-family:var(--font-mono);font-size:12px;line-height:1.65}
+  .ln{display:block}
+  .c-com{color:var(--syn-comment)}.c-kw{color:var(--syn-keyword)}.c-fn{color:var(--syn-function)}
+  .c-str{color:var(--syn-string)}.c-num{color:var(--syn-number)}.c-cls{color:var(--syn-class)}
+  .c-op{color:var(--syn-operator)}.c-txt{color:var(--syn-text)}
+  .tag{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-subtle);margin-bottom:7px;display:block}
+</style></head><body>
+  <div class="wrap">
+    <div>
+      <span class="tag">light</span>
+      <div class="code">
+<span class="ln"><span class="c-com">// warm up the lab</span></span>
+<span class="ln"><span class="c-kw">const</span> <span class="c-txt">flask</span> <span class="c-op">=</span> <span class="c-kw">new</span> <span class="c-cls">Experiment</span><span class="c-op">(</span><span class="c-num">10</span><span class="c-op">)</span></span>
+<span class="ln"><span class="c-txt">flask</span><span class="c-op">.</span><span class="c-fn">run</span><span class="c-op">(</span><span class="c-str">'build'</span><span class="c-op">)</span></span>
+      </div>
+    </div>
+    <div data-theme="dark">
+      <span class="tag" style="color:var(--text-subtle)">dark</span>
+      <div class="code">
+<span class="ln"><span class="c-com">// warm up the lab</span></span>
+<span class="ln"><span class="c-kw">const</span> <span class="c-txt">flask</span> <span class="c-op">=</span> <span class="c-kw">new</span> <span class="c-cls">Experiment</span><span class="c-op">(</span><span class="c-num">10</span><span class="c-op">)</span></span>
+<span class="ln"><span class="c-txt">flask</span><span class="c-op">.</span><span class="c-fn">run</span><span class="c-op">(</span><span class="c-str">'build'</span><span class="c-op">)</span></span>
+      </div>
+    </div>
+  </div>
+</body></html>

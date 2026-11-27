@@ -1,0 +1,6 @@
+design-system/
+pnpm-lock.yaml
+storybook-static/
+coverage/
+# CSS is kept byte-identical to the upstream design system (design-system/) for easy diffing.
+packages/ui/src/**/*.css
