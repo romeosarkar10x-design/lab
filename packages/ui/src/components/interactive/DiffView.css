@@ -20,3 +20,4 @@
 .r10-diff__row--empty{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--border-subtle) 5px 6px);}
 .r10-diff .tk-com{color:var(--syn-comment);font-style:italic;}.r10-diff .tk-kw{color:var(--syn-keyword);}.r10-diff .tk-str{color:var(--syn-string);}
 .r10-diff .tk-num{color:var(--syn-number);}.r10-diff .tk-fn{color:var(--syn-function);}.r10-diff .tk-cls{color:var(--syn-class);}.r10-diff .tk-punct{color:var(--syn-punct);}
+.r10-diff__body:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent-line);}

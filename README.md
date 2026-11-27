@@ -20,6 +20,18 @@ pnpm test              # unit tests (jsdom) + all stories in Chromium (play + ax
 pnpm check             # typecheck + lint + format check + tests
 ```
 
+## App demo
+
+`apps/storybook/src/app/` is the full lab blog built only from `@romeosarkar10x-lab/ui`, shown under
+**App / Lab blog** in Storybook (one story per route, each a browser test):
+
+- **Pages:** home, field notes (search + tag filter), six posts, the lab (five interactive experiments), builds with readmes,
+  about (zod-validated subscribe form), 404.
+- **Shell:** sticky header, `SidebarNav` + two `TreeNav`s, ⌘K / `/` command palette (`<dialog>` + ARIA combobox),
+  right-click block menu (copy link / quote in comment), giscus-style comments, toasts, mobile drawer.
+- **Typed routing:** `router.ts` is a discriminated union with `toHref` / `parseHref`. Slugs are validated with zod, and
+  content registries are `Record<Slug, …>`, so a missing post, experiment or build is a type error.
+
 ## Deploy
 
 `.github/workflows/storybook-pages.yml` runs the full check (typecheck, lint, format, unit + story tests) on
@@ -47,5 +59,5 @@ One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
   turned off in `apps/storybook/.storybook/preview.tsx` until the tokens are tuned. All other axe rules still fail the tests.
 - **Storybook arg typing:** `StoryObj<typeof meta>` collapses some union-typed props to `never`. For those components
   the meta is typed against one branch (e.g. `Meta<CodeBlockStaticProps>`), and the other branch is shown with `render`.
-- **CSS:** kept byte-identical to `design-system/`, plus two small focus/reset rules appended to `CodeBlock.css`
-  and `TreeNav.css`. Fonts are self-hosted through Fontsource instead of the Google Fonts CDN.
+- **CSS:** kept byte-identical to `design-system/`, plus small focus/reset rules appended to `CodeBlock.css`,
+  `DiffView.css` and `TreeNav.css`, and one escape fix in `Blockquote.css` (upstream's `"\\201C"` lives in a JS string). Fonts are self-hosted through Fontsource instead of the Google Fonts CDN.

@@ -218,7 +218,9 @@ export function CodeBlock({
           </button>
         )}
       </div>
-      <div className="r10-cb__scroll">
+      {/* Focusable so wide code can be scrolled with the keyboard (axe: scrollable-region-focusable). */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <div className="r10-cb__scroll" tabIndex={0}>
         {html === undefined ? (
           lines.map((ln, idx) => {
             const n = idx + 1;

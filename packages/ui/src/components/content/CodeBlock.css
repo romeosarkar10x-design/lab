@@ -36,3 +36,4 @@
 .r10-cb .tk-punct{color:var(--syn-punct);}
 .r10-cb__sel button{all:unset;display:inline-flex;align-items:center;gap:inherit;cursor:pointer;}
 .r10-cb__sel button:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:2px;}
+.r10-cb__scroll:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent-line);}

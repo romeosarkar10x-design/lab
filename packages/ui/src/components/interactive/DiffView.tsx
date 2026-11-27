@@ -97,7 +97,9 @@ export function DiffView({
           ))}
         </div>
       </div>
-      <div className="r10-diff__body">
+      {/* Focusable so wide diffs can be scrolled with the keyboard (axe: scrollable-region-focusable). */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <div className="r10-diff__body" tabIndex={0}>
         {mode === 'unified' ? (
           rows.map((r, i) => (
             <Row key={i} row={r} n={lineNo(r, r.type === 'del' ? 'a' : 'b')} lang={lang} />
